@@ -1,0 +1,17 @@
+# Built-in agent profiles. Users may override individual keys or add complete
+# profiles in $XDG_CONFIG_HOME/agentbox/agents.toml, falling back to
+# ~/.config/agentbox/agents.toml when XDG_CONFIG_HOME is unset.
+
+[agent.claude]
+binary = "claude"
+args = ["--dangerously-skip-permissions"]
+base_image = "ghcr.io/erics118/agentbox-claude@sha256:b35e6440c3cffad85be80501105c6fcdd650dcdecc5853278e63ff5b954b1a85"
+env = { DISABLE_AUTOUPDATER = "1" }
+allow_hosts = ["api.anthropic.com", "platform.claude.com"]
+
+[agent.codex]
+binary = "codex"
+args = ["--dangerously-bypass-approvals-and-sandbox"]
+base_image = "ghcr.io/erics118/agentbox-codex@sha256:da050f83578f9f41f74eb145c0e33142b9a44f8280d060a12055d8da739cc439"
+env = {}
+allow_hosts = ["api.openai.com", "auth.openai.com", "chatgpt.com"]
